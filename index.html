@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>深蓝回声 · HADAL</title>
+<meta name="theme-color" content="#041829">
+<meta name="description" content="一部可以弹奏的互动深海短片。触碰海水留下自己的旋律，潜入四千米深处，听海的回答。">
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="image" href="water0.webp">
+<link rel="preload" as="image" href="bell.webp">
+<link rel="preload" as="font" type="font/woff" href="serif.woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="audio.js"></script><script defer src="sea.js"></script><script defer src="pilot.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M5.5 4.2a1.5 1.5 0 0 1 2.22-1.37l13 7.8a1.6 1.6 0 0 1 0 2.74l-13 7.8a1.48 1.48 0 0 1-2.22-1.37Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14m8-14v14" stroke-width="3.2"/></symbol>
+<symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="hide"><path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15"/></symbol>
+<symbol viewBox="0 0 24 24" id="return"><path d="M9 3.5V9H3.5M20.5 9H15V3.5m0 17V15h5.5m-17 0H9v5.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="again"><path d="M4.5 9a8.6 8.6 0 1 1-.2 6M4 3.5V9h5.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="list"><path d="M3 7.5h18m-18 9h18"/></symbol>
+<symbol viewBox="0 0 24 24" id="headphones"><path d="M3 14v-2a9 9 0 0 1 18 0v2M5 13h2v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Zm14 0h-2v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2Z"/></symbol>
+<symbol viewBox="0 0 42 44" id="touch"><g stroke-width="1.6">
+<path d="M3 22a18 18 0 0 1 36 0M10.5 3.5A22 22 0 0 1 30 3"/>
+<path d="M5 31c3-4 2-9 3-13a13.5 13.5 0 0 1 25-2m1 4c0 5 1 9 3 12M8 35c4-5 4-9 4-13a9 9 0 0 1 18 0c0 5 2 11 4 14"/>
+<path d="M11.5 38c4-5 5.2-10 5.2-16a4.3 4.3 0 1 1 8.6 0q0 9 5.4 17M21 22c0 8-2 13-5.5 19m5.5-8q1.5 4.5 4.5 9M20.2 40l.8 2"/>
+</g></symbol>
+</defs></svg>
+<main id="experience" data-stop="0">
+ <div class="world" aria-hidden="true">
+  <div class="water" id="first"></div><div class="water" id="second"></div><div class="water" id="third"></div><div class="water" id="fourth"></div>
+  <canvas id="life"></canvas>
+  <div class="bloom media"><video muted playsinline loop preload="none" disablepictureinpicture poster="bloom.webp" data-file="bloom"></video></div>
+  <div class="wake media"><video muted playsinline loop preload="none" disablepictureinpicture poster="wake.webp" data-file="wake"></video></div>
+  <div class="bell media"><video muted playsinline loop preload="none" disablepictureinpicture poster="bell.webp" data-file="bell"></video></div>
+  <div class="edges"></div>
+ </div>
+ <canvas id="sea" aria-label="触碰海水弹奏音符，横向位置决定音高"></canvas>
+ <header class="chrome">
+  <button id="brand" aria-label="回到海面"><img src="mark.svg" alt="">HADAL</button>
+  <div class="actions">
+   <button id="music" aria-pressed="false" aria-label="切换声音"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="audioText">开启声音</span></button>
+   <button id="menu" title="下潜航线" aria-label="下潜航线" aria-haspopup="dialog"><svg><use href="#list"/></svg></button>
+  </div>
+ </header>
+ <div class="captions chrome" aria-live="polite">
+  <section id="poem0"><div class="en">ECHOES OF THE DEEP</div>
+   <h1>深蓝回声</h1><p>轻触海水，留下一段旋律。<br>下潜四千米，听大海的回答。</p>
+  </section>
+  <section id="poem1" hidden><div class="en">LAST LIGHT</div>
+   <h2>逐光而行</h2><p>阳光只能送你到这里。<br>往下的路，换鱼群陪你走。</p>
+  </section>
+  <section id="poem2" hidden><div class="en">MIDNIGHT GARDEN</div>
+   <h2>长夜花园</h2><p>这里没有白昼。<br>花开的时候，便是黎明。</p>
+  </section>
+  <section id="poem3" hidden><div class="en">THE REPLY</div>
+   <h2>深海来信</h2><p id="reply">从海面寄来的旋律，<br>终于有了回音。</p>
+   <button id="listen"><svg><use href="#again"/></svg>重听回声</button>
+  </section>
+ </div>
+ <nav class="rail chrome" aria-label="跳转深度">
+  <div class="ticks"></div><div class="pin"></div>
+  <button data-index="0" class="active" aria-label="海面，零米">0 m</button>
+  <button data-index="1" aria-label="暮光带，240 米">240 m</button>
+  <button data-index="2" aria-label="午夜带，1100 米">1100 m</button>
+  <button data-index="3" aria-label="深渊，4000 米">4000 m</button>
+ </nav>
+ <div class="meter chrome"><div id="depth"><span>0</span><small>m</small></div><div class="layer"><i></i><span id="zone">日光带</span></div></div>
+ <button id="dive" class="chrome" aria-label="按住下潜，松开停留">
+  <span class="halo"><svg class="track" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="100"/></svg><svg class="finger"><use href="#touch"/></svg></span>
+  <span id="diveText">按住下潜</span>
+ </button>
+ <div class="bottom"><button id="auto" class="chrome"><svg><use href="#play"/></svg><span>自动下潜</span></button><button id="clean" aria-label="隐藏界面" title="隐藏界面" aria-pressed="false"><svg><use href="#hide"/></svg></button></div>
+ <div id="feedback" role="status"></div>
+</main>
+<dialog id="map">
+ <div class="mapBody">
+  <div class="mapHead"><div class="en">HADAL</div><button class="circle" id="close" aria-label="关闭航线"><svg><use href="#x"/></svg></button></div>
+  <h2>下潜航线</h2>
+  <div id="routes">
+   <button data-index="0"><span>深蓝回声</span><small>0 m</small></button>
+   <button data-index="1"><span>逐光而行</span><small>240 m</small></button>
+   <button data-index="2"><span>长夜花园</span><small>1100 m</small></button>
+   <button data-index="3"><span>深海来信</span><small>4000 m</small></button>
+  </div>
+  <p>轻触或划过海水弹奏，越靠右音越高。海底会记住最近的 12 个音符。按住指纹或空格下潜，松开停留。也可以直接选择一处深度。</p>
+  <div id="memory"><span id="count">还没有留下音符</span><button id="clear">清空旋律</button></div>
+  <div class="fine"><svg><use href="#headphones"/></svg>建议佩戴耳机 · 原创幻想声景，鲸声为合成音</div>
+ </div>
+</dialog>
+<audio id="score" loop preload="none" src="tide.mp3"></audio><audio id="whale" preload="none" src="call.mp3"></audio>
+</body></html>
