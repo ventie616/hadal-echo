@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1536
+PlayResY: 720
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Noto Sans CJK SC,53,&H00F9FBFF,&H00FFFFFF,&H83000000,&H9A000000,0,0,0,0,100,100,4,0,1,0.8,2,2,0,0,50,1
+Style: Label,DejaVu Sans,30,&H00A9D8FF,&H00FFFFFF,&H00000000,&H9A000000,0,0,0,0,100,100,2,0,1,0,0,5,0,0,0,1
+Style: Big,DejaVu Sans,108,&H00F3FAFF,&H00FFFFFF,&H00000000,&H9A000000,0,0,0,0,100,100,-4,0,1,0,0,5,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:04.00,Main,,0,0,0,,{\fad(750,440)}闭上眼，你会错过什么？
+Dialogue: 0,0:00:09.12,0:00:13.72,Label,,0,0,0,,{\pos(571,123)\fad(350,300)}05.00 s
+Dialogue: 0,0:00:09.62,0:00:13.72,Label,,0,0,0,,{\pos(965,123)\fad(350,300)}07.00 s
+Dialogue: 0,0:00:09.35,0:00:11.62,Main,,0,0,0,,{\fad(350,210)}闪光和轰鸣，相隔两秒。
+Dialogue: 0,0:00:11.70,0:00:14.78,Main,,0,0,0,,{\fad(290,450)}假如声光同时出发，它离你约 686 米。
+Dialogue: 0,0:00:15.42,0:00:19.10,Main,,0,0,0,,{\fad(550,420)}Astra 能从声音和画面中找出线索，
+Dialogue: 0,0:00:19.45,0:00:22.82,Main,,0,0,0,,{\fad(420,420)}推算镜头与落点的距离，
+Dialogue: 0,0:00:23.00,0:00:26.27,Main,,0,0,0,,{\fad(420,620)}再用代码，重现这一瞬。
+Dialogue: 0,0:00:27.00,0:00:30.00,Big,,0,0,0,,{\pos(768,350)\fad(620,350)}GPT-6.3 Astra

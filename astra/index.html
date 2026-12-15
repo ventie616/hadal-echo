@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>GPT-6.3 Astra · 交互导览</title>
+<meta name="description" content="观看 30 秒原创短片《星潮》，从一次闪光和一声轰鸣，了解 GPT-6.3 Astra 的视听理解、科学推理与编程能力。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="star.svg">
+<link rel="preload" href="400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="orb.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4a1.45 1.45 0 0 1 2.2-1.25l14 8a1.45 1.45 0 0 1 0 2.5l-14 8A1.45 1.45 0 0 1 5 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</defs></svg>
+<header>
+<a href="#top" class="brand" aria-label="Astra 首页"><img src="star.svg" alt="">Astra</a>
+<nav id="nav" aria-label="主导航"><a href="#top" class="active">概览</a><a href="#story">核心能力</a><a href="#bench">性能评测</a><a href="#guide">使用指南</a></nav>
+<div class="topControls">
+<button id="sound" aria-pressed="false" aria-label="背景音乐"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">音乐 · 关</span></button>
+<button class="mobile" id="menuKey" aria-expanded="false" aria-controls="nav" aria-label="导航菜单"><svg><use href="#menu"/></svg></button>
+</div>
+</header>
+<audio src="sky.mp3" id="ambience" loop preload="none"></audio>
+<main>
+<section id="top" aria-label="概览">
+<div class="world" aria-hidden="true">
+<canvas id="sky"></canvas>
+<div class="orb"><video id="sun" loop muted playsinline webkit-playsinline poster="orb.webp" preload="none" disablepictureinpicture></video></div>
+<div class="valley"></div>
+<div class="shade"></div>
+</div>
+<canvas id="harp" aria-hidden="true"></canvas>
+<div class="heroText">
+<div class="eyebrow">OPENAI <span></span> 旗舰推理模型</div>
+<h1>GPT-6.3 Astra</h1>
+<p>从声音和画面中捕捉细节，用推理还原过程，<br class="wide">再把想象写成可以运行的代码。</p>
+<div class="heroActions">
+<button class="primary" id="watch"><svg><use href="#play"/></svg>观看短片<span>00:30</span></button>
+<a href="#story" class="secondary">探索能力</a>
+</div>
+</div>
+<a class="scroll" href="#story"><span></span>向下滚动</a>
+<button class="circle" id="chime" aria-pressed="false" aria-label="开启星音" title="开启星音"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></button>
+<div class="viewControls">
+<button class="circle" id="motion" title="暂停动画" aria-label="暂停动画"><svg><use href="#pause"/></svg></button>
+<button class="circle" id="wide" title="沉浸模式" aria-label="沉浸模式" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+</div>
+</section>
+<section id="story" class="chunk">
+<div class="eyebrow">核心能力</div>
+<h2>两秒之间，藏着多远的距离？</h2>
+<p class="intro">短片《星潮》里，一颗流星坠入山谷。沿着这个镜头，看看 Astra 怎样把视听分析、科学推理和创意编程串起来。</p>
+<div class="storyWrap">
+<div id="tabs" role="tablist" aria-label="选择能力">
+<button role="tab" aria-selected="true" aria-controls="audioPanel" id="tabAV">视听理解</button>
+<button role="tab" aria-selected="false" aria-controls="mathPanel" id="tabM">科学推理</button>
+<button role="tab" aria-selected="false" aria-controls="drawPanel" id="tabD">创意编程</button>
+</div>
+<div class="stage">
+<div class="panel" id="audioPanel" role="tabpanel" aria-labelledby="tabAV">
+<div class="demo clip">
+<video id="strike" playsinline preload="metadata" poster="strike.webp" src="strike.mp4" aria-label="山谷闪光片段，已去掉配乐"></video>
+<div class="scrub"><div class="row"><button class="circle" id="clipKey" aria-label="播放原声片段"><svg><use href="#play"/></svg></button><output id="stamp">00.00 s</output><div class="jumps"><button data-time="5">闪光 5s</button><button data-time="7">轰鸣 7s</button></div></div>
+<div class="track"><canvas id="wave"></canvas><input value="0" type="range" min="0" max="8.8" step=".01" aria-label="拖动原声片段时间轴" id="seek"></div>
+</div>
+</div>
+<div class="copy"><h3>听见画面之外的线索</h3>
+<p>Astra 可以结合运动和声音分析视频，遇到细节还能回看关键几秒。比如在 OpenAI 的演示中，它借助击球声和球员动作，从单机位画面估算出网球的三维轨迹。</p>
+<p>这里把配乐单独拿掉了。拖动波形，试着找出光和声音各自抵达的时刻。</p>
+<button class="copyPrompt" data-for="0"><svg><use href="#copy"/></svg>复制分析提示词</button></div>
+</div>
+<div class="panel" id="mathPanel" role="tabpanel" aria-labelledby="tabM" hidden>
+<div class="demo physics">
+<canvas id="rangeArt" aria-label="距离示意图"></canvas>
+<output id="distance">686 <small>米</small></output>
+<div class="mathInputs"><label for="delay">声画时差 <output id="delta">2.0 s</output></label><input type="range" id="delay" min=".1" max="5" step=".1" value="2">
+<label for="speed">假定声速 <output id="velocity">343 m/s</output></label><input type="range" id="speed" min="310" max="370" value="343" step="1">
+<div class="row"><span id="formula"></span><button id="resetMath">重置</button></div></div>
+</div>
+<div class="copy"><h3>把时差换算成距离</h3><p>让 Astra 估算距离时，可以要求它先列出前提。如果声光同时发出，忽略光的传播时间，距离就近似等于声速乘以时差。</p><p>短片中的两秒是人为设定的。改一改声速，观察估算值如何变化。真实录制还要考虑气温、回声和音轨偏移。</p><button class="copyPrompt" data-for="1"><svg><use href="#copy"/></svg>复制推理提示词</button></div>
+</div>
+<div class="panel" id="drawPanel" role="tabpanel" aria-labelledby="tabD" hidden>
+<div class="demo flow"><canvas id="flow" aria-label="实时绘制的三维轨道，拖动旋转"></canvas>
+<div class="row"><label for="twist">缠绕程度</label><input type="range" id="twist" min="0" max="100" value="53"><button id="resetFlow">重置</button></div>
+</div>
+<div class="copy"><h3>把一行描述变成光场</h3><p>Astra 可以写出动画代码，在可用的运行环境里检查结果，再根据画面调整光线与运动。你可以请它给关键参数加上控件，亲自决定最后的样子。</p><p>拖动这团光，看看三维轨道怎样交叠。调高缠绕程度，平行的光丝会逐渐收束成结。</p><button class="copyPrompt" data-for="2"><svg><use href="#copy"/></svg>复制编程提示词</button></div>
+</div>
+</div>
+</div>
+<p class="note">以上为预先制作的交互示例，在浏览器本地运行，不会调用 Astra 或消耗模型额度。</p>
+</section>
+<section id="bench" class="chunk">
+<div class="eyebrow">性能评测</div>
+<h2>当任务交给 Astra</h2>
+<p class="intro">OpenAI 用 855 条建站提示词对比了 6.3 和 6.2 Astra。近八成的对比中，评审更喜欢 6.3 生成的网页。换成有明确验收标准的任务，它表现如何？</p>
+<div class="metrics">
+<article><div class="metricTop"><h3>代码迁移</h3><span>Vals Code Migration v1.1</span></div><strong>89.6<em>%</em></strong><div class="bar"><i style="--p:89.6%"></i></div><p>把程序改写为另一种语言，原来的行为还能保留多少？</p></article>
+<article><div class="metricTop"><h3>科学研究</h3><span>Terminal-Bench-Science 0.1</span></div><strong>78.9<em>%</em></strong><div class="bar"><i style="--p:78.9%"></i></div><p>能否使用终端和计算工具，完成多步骤的科学研究任务？</p></article>
+<article><div class="metricTop"><h3>终端编程</h3><span>Terminal-Bench 4.1</span></div><strong>67.3<em>%</em></strong><div class="bar"><i style="--p:67.3%"></i></div><p>在命令行环境里，能否独立完成任务并通过验证？</p></article>
+</div>
+<p class="note">数据来自 <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">OpenAI 发布文章</a>。各项任务和评分标准不同，分数不宜横向比较，也不能预测单次任务的成功率。</p>
+</section>
+<section id="guide" class="chunk">
+<div class="eyebrow">使用指南</div>
+<div class="guideGrid">
+<div><h2>从哪里开始？</h2><p class="intro">挑一个你想完成的项目，带上原始材料和你判断成品好坏的标准。</p>
+<a class="primary" href="https://chatgpt.com/" target="_blank" rel="noopener">打开 ChatGPT</a></div>
+<div class="faqs">
+<details open><summary>怎样选择 GPT-6.3 Astra？</summary><p>在 ChatGPT 的 Work 或 Codex 中打开模型选择器，直接选择 GPT-6.3 Astra，再选推理档位。模型和音视频功能分批开放，具体以你的账号和工作区为准。</p></details>
+<details><summary>极高、Max 和 Ultra 怎么选？</summary><p>多步骤任务可以先用极高。Max 为单个任务留出更多推理时间，适合有多轮测试和修改的项目。Ultra 可以把复杂任务拆分给多个智能体并行处理。</p><p>在独立 Work 视图中，Plus 和 Pro 都可以查看是否提供 Max，Ultra 面向 Pro。若没看到某一档，可检查「设置 → 通用」中是否有可用推理等级选项。更高档位可能更快用完额度。</p></details>
+<details><summary>做动画，怎样让结果更接近预期？</summary><p>把镜头时长、主体运动、色彩和验收条件讲清楚。比如要求先交三帧分镜，确认构图后再渲染整段。对手机网页，明确要求检查竖屏裁切、首帧加载和暂停播放。</p><button class="copyPrompt" data-for="3"><svg><use href="#copy"/></svg>复制短片提示词</button></details>
+<details><summary>多长的材料可以一次交给它？</summary><p>官方 API 文档列出的上下文窗口为 105 万 token，最大输入为 92.2 万 token，最大输出为 12.8 万 token。ChatGPT 的文件上传、上下文与套餐额度另有规则，不能直接用这些数值换算。</p></details>
+</div>
+</div>
+</section>
+</main>
+<footer><a class="brand" href="#top"><img src="star.svg" alt="">Astra</a><small>非官方交互导览</small><div><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">发布文章</a><a href="https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt" target="_blank" rel="noopener">模型与档位</a><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra/" target="_blank" rel="noopener">API 文档</a></div></footer>
+<dialog id="movie" aria-label="星潮概念短片"><div class="filmBox"><div class="row"><h3>星潮 <small>ASTRA</small></h3><button class="circle" id="cross" aria-label="关闭短片"><svg><use href="#close"/></svg></button></div>
+<video id="film" controls playsinline preload="none" src="astra.mp4" poster="strike.webp"><track kind="captions" src="captions.vtt" srclang="zh" label="声效说明"></video>
+<div class="row"><span>原创概念短片 · 00:30</span><button id="toLab">拆解这个镜头</button></div></div>
+</dialog>
+<dialog id="textDialog"><h3>提示词</h3><textarea readonly aria-label="提示词"></textarea><button class="primary" onclick="this.closest('dialog').close()">完成</button></dialog>
+<div id="notice" role="status"></div>
+</body></html>
